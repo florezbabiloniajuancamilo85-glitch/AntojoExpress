@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Antojo EXPRESS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Lobster:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="img/logo.jpeg">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #8B0000, #ff3c00, #FFD700);
+  color: #fff;
+}
+
+header {
+  background: #8B0000;
+  text-align: center;
+  padding: 20px;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 65px;
+  font-family: 'Lobster', cursive;
+  color: gold;
+}
+
+.header-text h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 6px;
+}
+
+.header-text p {
+  margin-top: 10px;
+}
+
+.mesa-selector {
+  text-align: center;
+  margin: 20px;
+}
+
+.mesa-selector select {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+.toggle-cart {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: gold;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 30px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#mesa-badge {
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+  padding: 40px 20px;
+}
+
+.section-title {
+  grid-column: 1/-1;
+  text-align: center;
+  color: gold;
+  margin: 60px 0 20px;
+  font-size: 34px;
+  border-bottom: 3px solid gold;
+  padding-bottom: 10px;
+}
+
+.card {
+  background: rgba(0,0,0,0.85);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+.card:hover {
+  transform: scale(1.07);
+}
+
+.card h1 {
+  color: gold;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.card button {
+  background: gold;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* 🔥 SOLO ARREGLO DEL CARRITO (SIN QUITAR NADA) */
+.cart {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 280px;
+  max-width: 100%;
+  height: 100%;
+  background: rgba(40,0,0,0.98);
+  padding: 20px;
+  transition: 0.4s;
+  overflow-y: auto;
+}
+
+.cart.active {
+  right: 0;
+}
+
+.delete-btn {
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: green;
+  color: white;
+  padding: 12px;
+  border: none;
+  margin-top: 10px;
+}
+
+/* 📱 SOLO PARA CELULAR (AGREGADO) */
+@media (max-width: 800px) {
+  .cart {
+    width: 100%;
+    right: -100%;
+  }
+
+  .cart.active {
+    right: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-text">
+    <h1>Antojo</h1>
+    <h2>EXPRESS</h2>
+<img src="img/antojos.jpeg" alt="600" width="500">    <h3> 🍗 Tu Antojo al instante 🍟</h3>
+    <p>🔥 Sabor que enamora • 🚀 Rápido • 💯 Calidad</p>
+  </div>
+</header>
+
+<div class="mesa-selector">
+  <label>Selecciona Mesa:</label>
+  <select id="mesa" onchange="cambiarMesa()">
+    <option value="1">Mesa 1</option>
+    <option value="2">Mesa 2</option>
+    <option value="3">Mesa 3</option>
+    <option value="4">Mesa 4</option>
+    <option value="5">Mesa 5</option>
+    <option value="6">Mesa 6</option>
+    <option value="7">Mesa 7</option>
+  </select>
+</div>
+
+<button class="toggle-cart" onclick="toggleCart()">
+  🛒 <span id="mesa-badge">M1</span>
+</button>
+
+<div class="wrapper">
+<div class="container">
+
+<h2 class="section-title">🍗 COMBOS</h2>
+
+<div class="card">
+<h1>Combo Sencillo</h1>
+<p>4 alas + papas + gaseosa</p>
+<p>$20.000</p>
+<button onclick="addToCart('Combo Sencillo',20000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Combo Especial</h1>
+<p>4 alas + papas + yuca + nuggets + gaseosa</p>
+<p>$25.000</p>
+<button onclick="addToCart('Combo Especial',25000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Súper Dúo</h1>
+<p>8 alas + papas + nuggets + yuca + 2 gaseosas</p>
+<p>$40.000</p>
+<button onclick="addToCart('Super Duo',40000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Antojaso</h1>
+<p>12 alas + papas + yuca + nuggets + deditos + gaseosa 1.5L</p>
+<p>$60.000</p>
+<button onclick="addToCart('Antojaso',60000)">Agregar</button>
+</div>
+
+<h2 class="section-title">🍟 ADICIONES</h2>
+
+<div class="card">
+<h1>Ala adicional</h1>
+<p>$3.500</p>
+<button onclick="addToCart('Porción de ala',3500)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Papas</h1>
+<p>$5.000</p>
+<button onclick="addToCart('Porción de papas',5000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Yuca + Nuggets</h1>
+<p>$6.000</p>
+<button onclick="addToCart('Yuca y nuggets',6000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Deditos</h1>
+<p>$6.000</p>
+<button onclick="addToCart('Porción de deditos',6000)">Agregar</button>
+</div>
+
+<h2 class="section-title">🥤 BEBIDAS</h2>
+
+<div class="card">
+<h1>Michelada</h1>
+<p>Maracuyá o Mango</p>
+<p>$6.000</p>
+<button onclick="addToCart('Michelada',6000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Gaseosa Familiar</h1>
+<p>$6.000</p>
+<button onclick="addToCart('Gaseosa Familiar',6000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Gaseosa Mediana</h1>
+<p>$4.000</p>
+<button onclick="addToCart('Gaseosa Mediana',4000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Gaseosa Personal</h1>
+<p>$2.000</p>
+<button onclick="addToCart('Gaseosa Personal',2000)">Agregar</button>
+</div>
+
+</div>
+</div>
+
+<div class="cart" id="cart">
+
+<button onclick="toggleCart()" style="background:red;color:white;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;">
+❌ Cerrar
+</button>
+
+<h2>🛒 Carrito <span id="mesa-num">1</span></h2>
+
+<ul id="cart-items"></ul>
+
+<p>Total: $<span id="cart-total">0</span></p>
+
+<hr>
+
+<p>💰 Total del día: $<span id="total-dia">0</span></p>
+
+<button class="checkout-btn" onclick="checkout()">Hacer pedido</button>
+<button class="checkout-btn" onclick="cerrarTurno()">Cerrar turno</button>
+
+</div>
+
+<center><footer>
+    Derechos de autor Antojo EXPRESS © 2026
+</footer></center>
+
+<script>
+
+let hoy = new Date().toISOString().split('T')[0];
+let datos = JSON.parse(localStorage.getItem("ventas")) || {};
+if (!datos[hoy]) datos[hoy] = { total: 0 };
+
+let mesas = {1: [],2: [],3: [],4: [],5: [],6: [],7: []};
+let mesaActual = 1;
+
+function cambiarMesa() {
+  mesaActual = document.getElementById("mesa").value;
+  document.getElementById("mesa-num").textContent = mesaActual;
+  document.getElementById("mesa-badge").textContent = "M" + mesaActual;
+  render();
+}
+
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("active");
+}
+
+function addToCart(p, price) {
+  mesas[mesaActual].push({p, price});
+  render();
+}
+
+function removeItem(i) {
+  mesas[mesaActual].splice(i,1);
+  render();
+}
+
+function render() {
+  let list = document.getElementById("cart-items");
+  list.innerHTML = "";
+  let total = 0;
+
+  mesas[mesaActual].forEach((item,i)=>{
+    total += item.price;
+    list.innerHTML += item.p + " $" + item.price +
+    " <button class='delete-btn' onclick='removeItem("+i+")'>X</button><br>";
+  });
+
+  document.getElementById("cart-total").textContent = total;
+}
+
+function checkout() {
+  let totalMesa = 0;
+
+  mesas[mesaActual].forEach(i=>{
+    totalMesa += i.price;
+  });
+
+  datos[hoy].total += totalMesa;
+  localStorage.setItem("ventas", JSON.stringify(datos));
+
+  let msg = "Hola, soy de la Mesa " + mesaActual + " y quiero:%0A";
+  mesas[mesaActual].forEach(i=>{
+    msg += "- " + i.p + "%0A";
+  });
+
+  mesas[mesaActual] = [];
+  render();
+  mostrarTotalDia();
+
+  window.open("https://wa.me/573206367900?text="+msg);
+}
+
+function mostrarTotalDia() {
+  document.getElementById("total-dia").textContent = datos[hoy].total;
+}
+
+function cerrarTurno() {
+  alert("💰 Total del día: $" + datos[hoy].total);
+  datos[hoy].total = 0;
+  localStorage.setItem("ventas", JSON.stringify(datos));
+  mostrarTotalDia();
+}
+
+window.onload = function() {
+  mostrarTotalDia();
+  document.getElementById("mesa-badge").textContent = "M1";
+}
+
+</script>
+
+</body>
+</html>
